@@ -1,0 +1,17 @@
+start: statement*
+?statement: declaration | value
+declaration: "var" NAME "=" value ";"
+?value: NUMBER -> number
+      | array
+      | expression
+array: "[" value* "]"
+expression: "|" operand+ "|"
+?operand: NUMBER -> number
+        | array
+        | NAME -> reference
+        | OP -> operator
+OP: "+" | "concat()" | "mod()"
+NAME: /[A-Z]+/
+NUMBER: /\d+/
+%import common.WS
+%ignore WS
