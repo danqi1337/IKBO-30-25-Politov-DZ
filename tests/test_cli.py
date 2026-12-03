@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as et
 from pathlib import Path
 
 from conftrans.xml_output import to_xml
@@ -29,7 +29,7 @@ class CliTests(unittest.TestCase):
 
     def test_xml(self):
         """XML сохраняет структуру и порядок элементов."""
-        root = ET.fromstring(to_xml([0, [1, []]]))
+        root = et.fromstring(to_xml([0, [1, []]]))
         self.assertEqual(root.tag, 'config')
         self.assertEqual(root[0].text, '0')
         self.assertEqual(root[1][0].text, '1')
